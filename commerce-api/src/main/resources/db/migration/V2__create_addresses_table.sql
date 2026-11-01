@@ -1,6 +1,6 @@
 CREATE TABLE addresses (
     id UUID PRIMARY KEY,
-    user id UUID NOT NULL,
+    user_id UUID NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users(id),
     recipient_name VARCHAR(150) NOT NULL,
     zip_code VARCHAR(10) NOT NULL,
