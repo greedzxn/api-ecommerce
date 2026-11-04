@@ -5,4 +5,4 @@ CREATE TABLE inventory (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     FOREIGN KEY (product_id) REFERENCES products(id)
-):
+);
