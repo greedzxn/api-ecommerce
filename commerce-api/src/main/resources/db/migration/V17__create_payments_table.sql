@@ -1,0 +1,11 @@
+CREATE TABLE payments(
+    id UUID PRIMARY KEY,
+    order_id UUID NOT NULL UNIQUE,
+    status TEXT NOT NULL,
+        CHECK(status in('PENDING', 'APPROVED', 'REJECTED', 'CANCELLED', 'REFUNDED')),
+    amount_cents INT NOT NULL CHECK (amount_cents >= 0),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (order_id) REFERENCES orders(id)
+);
